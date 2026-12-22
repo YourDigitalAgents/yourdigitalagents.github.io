@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website Support: the hero behind the scenes | Your Digital Agents</title>
-<meta name="description" content="Website support that works behind the scenes: monitoring, updates, backups, security, speed and fixes.">
+<meta name="description" content="Website support that works behind the scenes: monitoring, patching and fixes.">
 <style>
   :root { --bg:#02070a; --panel:rgba(6,22,20,.72); --line:rgba(58,255,150,.22); --green:#3aff96; --cyan:#35d8ff; --amber:#ffb547; --text:#e8fff3; --muted:#8fb8a8; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
   body { background:var(--bg); color:var(--text); font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif; overflow-x:hidden; }
   .mono { font-family:ui-monospace,"Cascadia Code",Consolas,monospace; }
 
@@ -31,13 +30,8 @@
   .eyebrow { color:var(--green); font-size:.8rem; letter-spacing:.3em; text-transform:uppercase; }
   h1 { font-size:clamp(2.6rem,6.4vw,5.4rem); line-height:1.02; font-weight:850; letter-spacing:-.02em; margin:14px 0 20px; }
   h1 span { display:block; background:linear-gradient(100deg,var(--green),var(--cyan),var(--green)); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 5s linear infinite; }
+  .terminal { margin-top:30px; }
   .lead { color:var(--muted); font-size:clamp(1rem,1.5vw,1.18rem); max-width:52ch; }
-  .actions { display:flex; flex-wrap:wrap; gap:14px; margin:30px 0 26px; }
-  .btn { padding:13px 26px; border-radius:6px; font-weight:700; text-decoration:none; border:1px solid var(--green); transition:transform .2s,box-shadow .2s; }
-  .btn:hover { transform:translateY(-2px); box-shadow:0 0 28px rgba(58,255,150,.45); }
-  .btn:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
-  .btn.primary { background:var(--green); color:#02160c; }
-  .btn.ghost { color:var(--green); }
   .terminal { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; font-size:.8rem; color:var(--muted); max-width:470px; height:104px; overflow:hidden; }
   .terminal div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; animation:rise .4s ease-out; }
   .terminal .ok { color:var(--green); } .terminal .warn { color:var(--amber); }
@@ -49,24 +43,6 @@
   .ring { transform-origin:200px 205px; animation:pulse 3.2s ease-out infinite; }
   .ring:nth-of-type(2) { animation-delay:1.6s; }
   .core { animation:glow 2.4s ease-in-out infinite; }
-
-  section { max-width:1360px; margin:0 auto; padding:80px clamp(20px,5vw,64px); }
-  h2 { font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.15; }
-  section > p { color:var(--muted); max-width:60ch; margin-top:10px; }
-  .legend { display:flex; flex-wrap:wrap; gap:18px; margin:22px 0 14px; font-size:.78rem; color:var(--muted); }
-  .legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:7px; }
-  .grid-wrap { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:14px; }
-  #servers { display:block; width:100%; height:340px; }
-
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:34px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:26px; transition:transform .25s,border-color .25s,box-shadow .25s; }
-  .card:hover { transform:translateY(-5px); border-color:var(--green); box-shadow:0 12px 40px rgba(58,255,150,.14); }
-  .card small { color:var(--green); letter-spacing:.2em; }
-  .card h3 { margin:8px 0 6px; font-size:1.15rem; }
-  .card p { color:var(--muted); font-size:.95rem; }
-  .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s,transform .7s; }
-  .js .reveal.in { opacity:1; transform:none; }
-  footer { border-top:1px solid var(--line); text-align:center; padding:30px 20px; color:var(--muted); font-size:.85rem; }
 
   @keyframes glide { to { background-position:0 56px; } }
   @keyframes blink { 50% { opacity:.25; } }
@@ -84,7 +60,6 @@
   }
   @media (prefers-reduced-motion:reduce) {
     *, *::after { animation:none !important; transition:none !important; }
-    html { scroll-behavior:auto; }
   }
 </style>
 </head>
@@ -104,10 +79,6 @@
       <p class="eyebrow mono">Website Support</p>
       <h1>The hero <span>behind the scenes.</span></h1>
       <p class="lead">Your visitors see a website that just works. They don't see the patching, watching and fixing that keeps it that way. That part is our job.</p>
-      <div class="actions">
-        <a class="btn primary" href="#services">See what we handle</a>
-        <a class="btn ghost" href="#grid">Watch the grid</a>
-      </div>
       <div class="terminal mono" id="log" aria-hidden="true"></div>
     </div>
 
@@ -138,42 +109,10 @@
   </main>
 </div>
 
-<section id="grid">
-  <h2 class="reveal">The server grid, watched</h2>
-  <p class="reveal">Something flickers, someone catches it, the light goes green again. This is an illustration of the work, not live data.</p>
-  <div class="legend mono reveal">
-    <span><i style="background:#3aff96"></i>healthy</span>
-    <span><i style="background:#ffb547"></i>needs attention</span>
-    <span><i style="background:#35d8ff"></i>fix on the way</span>
-  </div>
-  <div class="grid-wrap reveal"><canvas id="servers" role="img" aria-label="Animated grid of servers. Problems turn amber, receive a fix and return to green."></canvas></div>
-</section>
-
-<section id="services">
-  <h2 class="reveal">What happens while you're not looking</h2>
-  <div class="cards">
-    <article class="card reveal"><small class="mono">01</small><h3>Uptime watch</h3><p>Keeping an eye on your site so problems get noticed early.</p></article>
-    <article class="card reveal"><small class="mono">02</small><h3>Updates</h3><p>Core, plugin and theme updates, applied with care.</p></article>
-    <article class="card reveal"><small class="mono">03</small><h3>Backups</h3><p>Copies of your site, ready for the day something goes wrong.</p></article>
-    <article class="card reveal"><small class="mono">04</small><h3>Security</h3><p>Patching weak spots and cleaning up threats.</p></article>
-    <article class="card reveal"><small class="mono">05</small><h3>Speed</h3><p>Trimming what slows your pages down.</p></article>
-    <article class="card reveal"><small class="mono">06</small><h3>Fixes and edits</h3><p>Broken forms, layout glitches, content changes.</p></article>
-  </div>
-</section>
-
-<footer>&copy; <span id="year">2026</span> Your Digital Agents &middot; Website Support</footer>
-
 <script>
 (() => {
   document.documentElement.classList.add('js');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  const seen = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-  }), { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
-
   // Sharp canvas at any pixel density
   function fit(cv) {
     const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
@@ -211,50 +150,6 @@
     });
   }
 
-  // Server grid
-  const gridEl = document.getElementById('servers');
-  let grid, nodes, cols, rows, nextFault = 0;
-  function resetGrid() {
-    grid = fit(gridEl);
-    cols = Math.max(4, Math.floor(grid.w / 92)); rows = 5;
-    const cw = grid.w / cols, ch = grid.h / rows;
-    nodes = Array.from({ length: cols * rows }, (_, i) => ({
-      x: (i % cols) * cw + 6, y: (i / cols | 0) * ch + 6, w: cw - 12, h: ch - 12,
-      phase: Math.random() * 6.28, state: 'ok', since: 0
-    }));
-  }
-  function drawGrid(t) {
-    const { c, w, h } = grid, hub = { x: w / 2, y: h / 2 };
-    c.clearRect(0, 0, w, h);
-    if (t > nextFault) {
-      const healthy = nodes.filter(n => n.state === 'ok');
-      const n = healthy[Math.random() * healthy.length | 0];
-      if (n) { n.state = 'warn'; n.since = t; }
-      nextFault = t + 900;
-    }
-    nodes.forEach(n => {
-      if (n.state === 'warn' && t - n.since > 1100) { n.state = 'fix'; n.since = t; }
-      if (n.state === 'fix' && t - n.since > 900) n.state = 'ok';
-      const col = n.state === 'warn' ? '#ffb547' : n.state === 'fix' ? '#35d8ff' : '#3aff96';
-      c.strokeStyle = col; c.globalAlpha = n.state === 'ok' ? .3 : .95; c.lineWidth = 1;
-      c.strokeRect(n.x, n.y, n.w, n.h);
-      for (let u = 0; u < 3; u++) {
-        const y = n.y + 9 + u * (n.h - 16) / 3;
-        c.globalAlpha = .18; c.fillStyle = col; c.fillRect(n.x + 8, y, n.w - 30, 3);
-        c.globalAlpha = still ? .9 : .35 + .65 * Math.abs(Math.sin(t / 420 + n.phase + u * 2));
-        c.fillRect(n.x + n.w - 14, y - 1, 5, 5);
-      }
-      if (n.state === 'fix') {
-        const p = Math.min(1, (t - n.since) / 900), tx = n.x + n.w / 2, ty = n.y + n.h / 2;
-        c.globalAlpha = .4; c.beginPath(); c.moveTo(hub.x, hub.y); c.lineTo(tx, ty); c.stroke();
-        c.globalAlpha = 1; c.beginPath(); c.arc(hub.x + (tx - hub.x) * p, hub.y + (ty - hub.y) * p, 4, 0, 6.28); c.fill();
-      }
-    });
-    c.globalAlpha = 1; c.fillStyle = '#02070a'; c.strokeStyle = '#3aff96'; c.lineWidth = 2;
-    c.beginPath(); c.arc(hub.x, hub.y, 17, 0, 6.28); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(hub.x - 7, hub.y); c.lineTo(hub.x - 2, hub.y + 6); c.lineTo(hub.x + 8, hub.y - 6); c.stroke();
-  }
-
   // Decorative terminal
   const log = document.getElementById('log');
   const lines = [
@@ -270,21 +165,19 @@
   }
 
   function reset() {
-    resetRain(); resetGrid();
-    if (still) drawGrid(0);
+    resetRain();
   }
   let lastWidth = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; reset(); } });
 
   if (still) {
-    nextFault = Infinity; reset();
+    reset();
     for (let i = 0; i < 4; i++) addLine();
   } else {
     reset();
     addLine();
     setInterval(() => { if (!document.hidden) addLine(); }, 1500);
     loop(rainEl, drawRain, 60);
-    loop(gridEl, drawGrid, 33);
   }
 })();
 </script>
