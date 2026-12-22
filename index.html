@@ -1,1 +1,292 @@
-Going to work now!!!
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Support: the hero behind the scenes | Your Digital Agents</title>
+<meta name="description" content="Website support that works behind the scenes: monitoring, updates, backups, security, speed and fixes.">
+<style>
+  :root { --bg:#02070a; --panel:rgba(6,22,20,.72); --line:rgba(58,255,150,.22); --green:#3aff96; --cyan:#35d8ff; --amber:#ffb547; --text:#e8fff3; --muted:#8fb8a8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif; overflow-x:hidden; }
+  .mono { font-family:ui-monospace,"Cascadia Code",Consolas,monospace; }
+
+  .hero { position:relative; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; overflow:hidden; isolation:isolate; }
+  #matrix { position:absolute; inset:0; width:100%; height:100%; z-index:-3; opacity:.34; }
+  .floor { position:absolute; left:-50%; right:-50%; bottom:0; height:46%; z-index:-2;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px; transform:perspective(420px) rotateX(58deg); transform-origin:bottom;
+    mask-image:linear-gradient(transparent,#000 60%); animation:glide 3s linear infinite; }
+  .hero::after { content:""; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(ellipse at 28% 45%,rgba(2,7,10,.88),rgba(2,7,10,.35) 60%,transparent); }
+
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:22px clamp(20px,5vw,64px); }
+  .brand { font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:.85rem; }
+  .brand b { color:var(--green); }
+  .status { font-size:.75rem; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); animation:blink 1.6s ease-in-out infinite; }
+
+  .hero-body { flex:1; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:32px; padding:24px clamp(20px,5vw,64px) 64px; max-width:1360px; width:100%; margin:0 auto; }
+  .eyebrow { color:var(--green); font-size:.8rem; letter-spacing:.3em; text-transform:uppercase; }
+  h1 { font-size:clamp(2.6rem,6.4vw,5.4rem); line-height:1.02; font-weight:850; letter-spacing:-.02em; margin:14px 0 20px; }
+  h1 span { display:block; background:linear-gradient(100deg,var(--green),var(--cyan),var(--green)); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 5s linear infinite; }
+  .lead { color:var(--muted); font-size:clamp(1rem,1.5vw,1.18rem); max-width:52ch; }
+  .actions { display:flex; flex-wrap:wrap; gap:14px; margin:30px 0 26px; }
+  .btn { padding:13px 26px; border-radius:6px; font-weight:700; text-decoration:none; border:1px solid var(--green); transition:transform .2s,box-shadow .2s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 0 28px rgba(58,255,150,.45); }
+  .btn:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+  .btn.primary { background:var(--green); color:#02160c; }
+  .btn.ghost { color:var(--green); }
+  .terminal { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; font-size:.8rem; color:var(--muted); max-width:470px; height:104px; overflow:hidden; }
+  .terminal div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; animation:rise .4s ease-out; }
+  .terminal .ok { color:var(--green); } .terminal .warn { color:var(--amber); }
+
+  .stage { position:relative; width:100%; max-width:560px; justify-self:center; aspect-ratio:1/1.02; }
+  .stage svg { width:100%; height:100%; overflow:visible; }
+  .hero-figure { animation:float 6s ease-in-out infinite; }
+  .cape { transform-origin:200px 150px; animation:cape 4.5s ease-in-out infinite; }
+  .ring { transform-origin:200px 205px; animation:pulse 3.2s ease-out infinite; }
+  .ring:nth-of-type(2) { animation-delay:1.6s; }
+  .core { animation:glow 2.4s ease-in-out infinite; }
+
+  section { max-width:1360px; margin:0 auto; padding:80px clamp(20px,5vw,64px); }
+  h2 { font-size:clamp(1.7rem,3.4vw,2.6rem); line-height:1.15; }
+  section > p { color:var(--muted); max-width:60ch; margin-top:10px; }
+  .legend { display:flex; flex-wrap:wrap; gap:18px; margin:22px 0 14px; font-size:.78rem; color:var(--muted); }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:7px; }
+  .grid-wrap { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:14px; }
+  #servers { display:block; width:100%; height:340px; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-top:34px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:26px; transition:transform .25s,border-color .25s,box-shadow .25s; }
+  .card:hover { transform:translateY(-5px); border-color:var(--green); box-shadow:0 12px 40px rgba(58,255,150,.14); }
+  .card small { color:var(--green); letter-spacing:.2em; }
+  .card h3 { margin:8px 0 6px; font-size:1.15rem; }
+  .card p { color:var(--muted); font-size:.95rem; }
+  .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s,transform .7s; }
+  .js .reveal.in { opacity:1; transform:none; }
+  footer { border-top:1px solid var(--line); text-align:center; padding:30px 20px; color:var(--muted); font-size:.85rem; }
+
+  @keyframes glide { to { background-position:0 56px; } }
+  @keyframes blink { 50% { opacity:.25; } }
+  @keyframes shine { to { background-position:200% center; } }
+  @keyframes rise { from { opacity:0; transform:translateY(8px); } }
+  @keyframes float { 50% { transform:translateY(-12px); } }
+  @keyframes cape { 50% { transform:skewX(-4deg) scaleX(1.05); } }
+  @keyframes pulse { from { transform:scale(.45); opacity:.8; } to { transform:scale(1.5); opacity:0; } }
+  @keyframes glow { 50% { opacity:.55; } }
+
+  @media (max-width:900px) {
+    .hero-body { grid-template-columns:1fr; }
+    .stage { max-width:380px; }
+    .status { display:none; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::after { animation:none !important; transition:none !important; }
+    html { scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="floor" aria-hidden="true"></div>
+
+  <header>
+    <div class="brand">Your Digital <b>Agents</b></div>
+    <div class="status mono"><span class="dot"></span>BEHIND THE SCENES</div>
+  </header>
+
+  <main class="hero-body">
+    <div>
+      <p class="eyebrow mono">Website Support</p>
+      <h1>The hero <span>behind the scenes.</span></h1>
+      <p class="lead">Your visitors see a website that just works. They don't see the patching, watching and fixing that keeps it that way. That part is our job.</p>
+      <div class="actions">
+        <a class="btn primary" href="#services">See what we handle</a>
+        <a class="btn ghost" href="#grid">Watch the grid</a>
+      </div>
+      <div class="terminal mono" id="log" aria-hidden="true"></div>
+    </div>
+
+    <div class="stage">
+      <svg viewBox="0 0 400 410" role="img" aria-label="A caped support hero holding a glowing shield">
+        <defs>
+          <linearGradient id="capeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d8f63"/><stop offset="1" stop-color="#03261c" stop-opacity=".25"/></linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14333a"/><stop offset="1" stop-color="#061317"/></linearGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#3aff96" stop-opacity=".38"/><stop offset="1" stop-color="#3aff96" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#halo)"/>
+        <g fill="none" stroke="#3aff96" stroke-width="1.5"><circle class="ring" cx="200" cy="205" r="130"/><circle class="ring" cx="200" cy="205" r="130"/></g>
+        <g class="hero-figure">
+          <path class="cape" fill="url(#capeFill)" d="M158 126 C118 170 80 280 44 372 C92 352 112 392 156 370 C178 392 224 392 246 370 C290 394 314 352 360 374 C322 280 284 170 242 126 Z"/>
+          <g fill="url(#body)" stroke="#3aff96" stroke-width="2" stroke-linejoin="round">
+            <path d="M172 268 L158 388 L188 388 L200 300 L212 388 L242 388 L228 268 Z"/>
+            <path d="M160 128 Q200 112 240 128 L268 168 L284 232 L262 240 L244 190 L232 276 L168 276 L156 190 L138 240 L116 232 L132 168 Z"/>
+            <path d="M175 84 Q175 52 200 52 Q225 52 225 84 Q225 112 200 118 Q175 112 175 84 Z"/>
+          </g>
+          <path d="M181 83 L219 83 L214 93 L186 93 Z" fill="#35d8ff" class="core"/>
+          <g transform="translate(200 196)">
+            <path d="M0 -44 L40 -28 C38 14 24 38 0 52 C-24 38 -38 14 -40 -28 Z" fill="#05211a" stroke="#3aff96" stroke-width="3"/>
+            <path class="core" d="M-17 2 L-5 15 L19 -13" fill="none" stroke="#3aff96" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </main>
+</div>
+
+<section id="grid">
+  <h2 class="reveal">The server grid, watched</h2>
+  <p class="reveal">Something flickers, someone catches it, the light goes green again. This is an illustration of the work, not live data.</p>
+  <div class="legend mono reveal">
+    <span><i style="background:#3aff96"></i>healthy</span>
+    <span><i style="background:#ffb547"></i>needs attention</span>
+    <span><i style="background:#35d8ff"></i>fix on the way</span>
+  </div>
+  <div class="grid-wrap reveal"><canvas id="servers" role="img" aria-label="Animated grid of servers. Problems turn amber, receive a fix and return to green."></canvas></div>
+</section>
+
+<section id="services">
+  <h2 class="reveal">What happens while you're not looking</h2>
+  <div class="cards">
+    <article class="card reveal"><small class="mono">01</small><h3>Uptime watch</h3><p>Keeping an eye on your site so problems get noticed early.</p></article>
+    <article class="card reveal"><small class="mono">02</small><h3>Updates</h3><p>Core, plugin and theme updates, applied with care.</p></article>
+    <article class="card reveal"><small class="mono">03</small><h3>Backups</h3><p>Copies of your site, ready for the day something goes wrong.</p></article>
+    <article class="card reveal"><small class="mono">04</small><h3>Security</h3><p>Patching weak spots and cleaning up threats.</p></article>
+    <article class="card reveal"><small class="mono">05</small><h3>Speed</h3><p>Trimming what slows your pages down.</p></article>
+    <article class="card reveal"><small class="mono">06</small><h3>Fixes and edits</h3><p>Broken forms, layout glitches, content changes.</p></article>
+  </div>
+</section>
+
+<footer>&copy; <span id="year">2026</span> Your Digital Agents &middot; Website Support</footer>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+
+  // Sharp canvas at any pixel density
+  function fit(cv) {
+    const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    cv.width = w * d; cv.height = h * d;
+    const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+    return { c, w, h };
+  }
+
+  // Animation loop that only runs while its element is on screen
+  function loop(el, draw, every) {
+    let visible = false, last = 0;
+    new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(el);
+    const tick = t => {
+      if (visible && t - last >= every) { last = t; draw(t); }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Matrix rain
+  const rainEl = document.getElementById('matrix'), glyphs = '01<>/{}[]#$=+*アイウエオカキクケコ';
+  let rain, drops;
+  function resetRain() {
+    rain = fit(rainEl);
+    drops = Array.from({ length: Math.ceil(rain.w / 18) }, () => Math.random() * -60);
+  }
+  function drawRain() {
+    const { c, w, h } = rain;
+    c.fillStyle = 'rgba(2,7,10,.12)'; c.fillRect(0, 0, w, h);
+    c.font = '15px monospace';
+    drops.forEach((y, i) => {
+      c.fillStyle = Math.random() > .96 ? '#d8ffe9' : '#3aff96';
+      c.fillText(glyphs[Math.random() * glyphs.length | 0], i * 18, y * 18);
+      drops[i] = y * 18 > h && Math.random() > .97 ? 0 : y + 1;
+    });
+  }
+
+  // Server grid
+  const gridEl = document.getElementById('servers');
+  let grid, nodes, cols, rows, nextFault = 0;
+  function resetGrid() {
+    grid = fit(gridEl);
+    cols = Math.max(4, Math.floor(grid.w / 92)); rows = 5;
+    const cw = grid.w / cols, ch = grid.h / rows;
+    nodes = Array.from({ length: cols * rows }, (_, i) => ({
+      x: (i % cols) * cw + 6, y: (i / cols | 0) * ch + 6, w: cw - 12, h: ch - 12,
+      phase: Math.random() * 6.28, state: 'ok', since: 0
+    }));
+  }
+  function drawGrid(t) {
+    const { c, w, h } = grid, hub = { x: w / 2, y: h / 2 };
+    c.clearRect(0, 0, w, h);
+    if (t > nextFault) {
+      const healthy = nodes.filter(n => n.state === 'ok');
+      const n = healthy[Math.random() * healthy.length | 0];
+      if (n) { n.state = 'warn'; n.since = t; }
+      nextFault = t + 900;
+    }
+    nodes.forEach(n => {
+      if (n.state === 'warn' && t - n.since > 1100) { n.state = 'fix'; n.since = t; }
+      if (n.state === 'fix' && t - n.since > 900) n.state = 'ok';
+      const col = n.state === 'warn' ? '#ffb547' : n.state === 'fix' ? '#35d8ff' : '#3aff96';
+      c.strokeStyle = col; c.globalAlpha = n.state === 'ok' ? .3 : .95; c.lineWidth = 1;
+      c.strokeRect(n.x, n.y, n.w, n.h);
+      for (let u = 0; u < 3; u++) {
+        const y = n.y + 9 + u * (n.h - 16) / 3;
+        c.globalAlpha = .18; c.fillStyle = col; c.fillRect(n.x + 8, y, n.w - 30, 3);
+        c.globalAlpha = still ? .9 : .35 + .65 * Math.abs(Math.sin(t / 420 + n.phase + u * 2));
+        c.fillRect(n.x + n.w - 14, y - 1, 5, 5);
+      }
+      if (n.state === 'fix') {
+        const p = Math.min(1, (t - n.since) / 900), tx = n.x + n.w / 2, ty = n.y + n.h / 2;
+        c.globalAlpha = .4; c.beginPath(); c.moveTo(hub.x, hub.y); c.lineTo(tx, ty); c.stroke();
+        c.globalAlpha = 1; c.beginPath(); c.arc(hub.x + (tx - hub.x) * p, hub.y + (ty - hub.y) * p, 4, 0, 6.28); c.fill();
+      }
+    });
+    c.globalAlpha = 1; c.fillStyle = '#02070a'; c.strokeStyle = '#3aff96'; c.lineWidth = 2;
+    c.beginPath(); c.arc(hub.x, hub.y, 17, 0, 6.28); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(hub.x - 7, hub.y); c.lineTo(hub.x - 2, hub.y + 6); c.lineTo(hub.x + 8, hub.y - 6); c.stroke();
+  }
+
+  // Decorative terminal
+  const log = document.getElementById('log');
+  const lines = [
+    ['$ watch your-site', ''], ['✓ homepage responding', 'ok'], ['! plugin update available', 'warn'],
+    ['✓ backup taken, update applied', 'ok'], ['! contact form error spotted', 'warn'],
+    ['✓ form fixed and retested', 'ok'], ['✓ certificate checked', 'ok']
+  ];
+  let li = 0;
+  function addLine() {
+    const [text, cls] = lines[li++ % lines.length], d = document.createElement('div');
+    d.textContent = text; d.className = cls; log.appendChild(d);
+    while (log.children.length > 4) log.firstChild.remove();
+  }
+
+  function reset() {
+    resetRain(); resetGrid();
+    if (still) drawGrid(0);
+  }
+  let lastWidth = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== lastWidth) { lastWidth = innerWidth; reset(); } });
+
+  if (still) {
+    nextFault = Infinity; reset();
+    for (let i = 0; i < 4; i++) addLine();
+  } else {
+    reset();
+    addLine();
+    setInterval(() => { if (!document.hidden) addLine(); }, 1500);
+    loop(rainEl, drawRain, 60);
+    loop(gridEl, drawGrid, 33);
+  }
+})();
+</script>
+</body>
+</html>
